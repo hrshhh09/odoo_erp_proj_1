@@ -80,6 +80,4 @@ DEMO_PRESENTER_SCRIPT.md
 
 ## License
 
-Odoo addons in this repo declare `LGPL-3` in their manifests, matching Odoo
-Community. The middleware is prototype code for local R&D. Add a repository
-license file before publishing if you intend this as open source.
+Proprietary. See [LICENSE](LICENSE). All rights reserved.
