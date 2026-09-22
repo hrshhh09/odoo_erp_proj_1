@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Docker / local data
+*.log
+
+# Private local notes (not for GitHub)
+alert_register.csv
+ERP_Validation_Alerts_Roadmap.docx
+change_log.md
+project_CONTEXT.MD

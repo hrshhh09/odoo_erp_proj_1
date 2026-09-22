@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_demo_scenario_list" model="ir.ui.view">
+        <field name="name">demo.scenario.list</field>
+        <field name="model">demo.scenario</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="alert_number"/>
+                <field name="status"/>
+                <field name="created_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_demo_scenario_form" model="ir.ui.view">
+        <field name="name">demo.scenario.form</field>
+        <field name="model">demo.scenario</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="alert_number"/>
+                        <field name="status"/>
+                        <field name="created_at"/>
+                        <field name="expected_result"/>
+                        <field name="source_record_ids"/>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_demo_scenario" model="ir.actions.act_window">
+        <field name="name">Scenario Runs</field>
+        <field name="res_model">demo.scenario</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_erp_bridge_demo_data_form" model="ir.ui.view">
+        <field name="name">erp.bridge.demo.data.form</field>
+        <field name="model">erp.bridge.demo.data</field>
+        <field name="arch" type="xml">
+            <form string="Generate ERP Bridge Demo Data">
+                <div class="alert alert-info" role="alert">
+                    Generate deterministic records for the clean purchase-to-pay baseline and priority alert scenarios.
+                    Existing demo records are reused or refreshed, so both operations are safe to repeat.
+                </div>
+                <div class="alert alert-success" role="alert">
+                    For a live demo, prepare the high-value bill, review the prefilled draft, then click Confirm.
+                    Vestigium will raise Alert #19 because the posted bill has no purchase order.
+                </div>
+                <footer>
+                    <button name="prepare_live_fictitious_invoice" string="Prepare Live Alert #19" type="object" class="btn-primary"/>
+                    <button name="generate_alert9_duplicate_vendor" string="Generate Alert #9" type="object" class="btn-secondary"/>
+                    <button name="generate_remaining_demo_data" string="Generate Remaining Data" type="object" class="btn-secondary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_bridge_demo_data" model="ir.actions.act_window">
+        <field name="name">Generate Demo Data</field>
+        <field name="res_model">erp.bridge.demo.data</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_erp_bridge_demo_root" name="ERP Bridge Demo" groups="base.group_user" sequence="80"/>
+    <menuitem id="menu_generate_alert9" name="Generate Demo Data" parent="menu_erp_bridge_demo_root" action="action_erp_bridge_demo_data" groups="base.group_user" sequence="10"/>
+    <menuitem id="menu_demo_scenarios" name="Scenario Runs" parent="menu_erp_bridge_demo_root" action="action_demo_scenario" groups="base.group_user" sequence="20"/>
+</odoo>

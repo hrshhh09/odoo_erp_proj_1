@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_demo_scenario_user,demo.scenario user,erp_bridge_demo.model_demo_scenario,base.group_user,1,1,1,1
+access_erp_bridge_demo_data_user,erp.bridge.demo.data user,erp_bridge_demo.model_erp_bridge_demo_data,base.group_user,1,1,1,1

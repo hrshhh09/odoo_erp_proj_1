@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo:18
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - HOST=db
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+      - ERP_BRIDGE_WEBHOOK_URL=http://middleware:8000/webhooks/odoo
+      - ERP_BRIDGE_WEBHOOK_SECRET=${ERP_BRIDGE_WEBHOOK_SECRET:-development-only-change-me}
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./odoo-custom-addons:/mnt/extra-addons
+      - odoo-data:/var/lib/odoo
+    command: >
+      odoo
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      --db_host=db
+      --db_port=5432
+      --db_user=odoo
+      --db_password=odoo
+      --db_sslmode=disable
+      --log-level=info
+
+  middleware:
+    build: ./middleware
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://odoo:odoo@db:5432/postgres
+      ERP_BRIDGE_WEBHOOK_SECRET: ${ERP_BRIDGE_WEBHOOK_SECRET:-development-only-change-me}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
+  odoo-data:
